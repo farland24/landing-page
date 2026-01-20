@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Digital - SMK Negeri 5 Samarinda</title>
+    <link rel="icon" type="image/png" href="post.png">
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+    <style>
+        /* --- Gaya Umum & Variabel --- */
+        :root {
+            --primary-dark: #1a2a47; /* Biru Tua Gelap */
+            --primary-light: #f4f7f6; /* Abu-abu Sangat Muda */
+            --accent-color: #3498db;   /* Aksen Biru Terang */
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --card-bg: #ffffff;
+            --shadow-sm: 0 2px 15px rgba(0,0,0,0.08);
+            --shadow-md: 0 5px 25px rgba(0,0,0,0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- Header Elegan --- */
+        header {
+            background-color: var(--primary-dark);
+            padding: 20px 0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .header-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        header img {
+            height: 50px;
+            width: auto;
+            border-radius: 8px;
+        }
+
+        header .header-text h1 {
+            color: #ffffff;
+            font-size: 1.8em;
+            font-weight: 600;
+            margin: 0;
+        }
+
+        header .header-text p {
+            color: #b8c5d6;
+            font-size: 0.9em;
+            margin: 0;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #2c3e50 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.2em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .hero p {
+            font-size: 1.1em;
+            color: #dfe6e9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Area Utama --- */
+        main {
+            padding: 60px 0;
+        }
+
+        .kategori {
+            margin-bottom: 50px;
+        }
+
+        .kategori-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent-color);
+            display: inline-block;
+        }
+
+        .aplikasi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- Kartu Aplikasi Elegan --- */
+        .aplikasi-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            text-decoration: none;
+            color: inherit;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #e0e0e0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Efek hover yang lebih menarik */
+        .aplikasi-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--accent-color);
+        }
+
+        .aplikasi-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), #2ecc71);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+        
+        .aplikasi-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .aplikasi-card i {
+            font-size: 3.5em;
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .aplikasi-card:hover i {
+            transform: scale(1.1);
+            color: var(--primary-dark);
+        }
+
+        .aplikasi-card h3 {
+            margin: 0;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .aplikasi-card p {
+            margin: 8px 0 0;
+            font-size: 0.9em;
+            color: var(--text-light);
+        }
+
+        /* --- Footer Elegan --- */
+        footer {
+            background-color: var(--primary-dark);
+            color: #b8c5d6;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 40px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 0.9em;
+        }
+
+        /* --- Responsif --- */
+        @media (max-width: 768px) {
+            header .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            .hero h2 {
+                font-size: 1.8em;
+            }
+            .aplikasi-grid {
+                grid-template-columns: 1fr; /* Satu kolom di mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <!-- Ganti 'logo-sekolah.png' dengan file logo Anda -->
+            <img src="post.png" alt="Logo SMKN 5 Samarinda">
+            <div class="header-text">
+                <h1>Portal Digital</h1>
+                <p>SMK Negeri 5 Samarinda</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h2>Selamat Datang di Pintu Gerbang Digital Kami</h2>
+            <p>Akses cepat dan mudah ke seluruh layanan aplikasi pembelajaran dan administrasi sekolah dalam satu tempat terintegrasi.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        
+        <!-- Kategori: Informasi Umum -->
+        <section class="kategori">
+            <h2 class="kategori-title">Informasi Umum</h2>
+            <div class="aplikasi-grid">
+                <a href="http://web.smkn5smr.sch.id" target="_blank" class="aplikasi-card">
+                    <i class="fas fa-globe-asia"></i>
+                    <h3>Website Sekolah</h3>
+                    <p>Informasi resmi dan profil</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Kategori: Akademik & Pembelajaran -->
+        <section class="kategori">
+            <h2 class="kategori-title">Akademik & Pembelajaran</h2>
+            <div class="aplikasi-grid">
+                <a href="http://kbm.smkn5smr.sch.id:82/login/index.php" target="_blank" class="aplikasi-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Portal KBM</h3>
+                    <p>Akses materi dan tugas</p>
+                </a>
+                <a href="http://siakad.smkn5smr.sch.id:84" target="_blank" class="aplikasi-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Administrasi Guru</h3>
+                    <p>Sistem informasi akademik</p>
+                </a>
+                <!-- KARTU E-RAPORT BARU DITAMBAHKAN DI SINI -->
+                <a href="http://smkn5smr.sch.id:882" target="_blank" class="aplikasi-card">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>e-Raport</h3>
+                    <p>Akses nilai dan rapor siswa</p>
+                </a>
+            </div>
+        </section>
+
+        <!-- Kategori: Layanan Khusus -->
+        <section class="kategori">
+            <h2 class="kategori-title">Layanan Khusus</h2>
+            <div class="aplikasi-grid">
+                <a href="https://smkn5smr.sch.id/wali" target="_blank" class="aplikasi-card">
+                    <i class="fas fa-users-cog"></i>
+                    <h3>Akses Guru Wali</h3>
+                    <p>Monitoring siswa</p>
+                </a>
+                <a href="http://perpus.smkn5smr.sch.id" target="_blank" class="aplikasi-card">
+                    <i class="fas fa-book-reader"></i>
+                    <h3>Perpustakaan Digital</h3>
+                    <p>Katalog online & peminjaman</p>
+                </a>
+                <a href="http://bk.smkn5smr.sch.id" target="_blank" class="aplikasi-card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h3>Portal Bimbingan Konseling</h3>
+                    <p>Layanan konseling siswa</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Pengembangan IT SMK Negeri 5 Samarinda. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
